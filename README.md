@@ -114,9 +114,9 @@ Two test files (`test_small_models.py`, `test_hybrid_vs_transformer.py`) import 
 ## Citation
 
 ```bibtex
-@misc{anonymous2026wheresparseerrors,
+@misc{alasmari2026wheresparseerrors,
   title  = {Where Sparse Attention Errors Live: Causal Localization of Error Accumulation in Hybrid Language Models},
-  author = {Anonymous},
+  author = {Alasmari, Fahad},
   year   = {2026},
   note   = {Preprint; arXiv identifier to be added}
 }
