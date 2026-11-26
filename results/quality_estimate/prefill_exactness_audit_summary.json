@@ -1,0 +1,101 @@
+{
+ "audit": {
+  "n": 115,
+  "by_set": {
+   "set_1": 65,
+   "set_2": 50
+  },
+  "max_abs_values": [
+   0.03125,
+   0.0625
+  ],
+  "n_max_abs_0625": 111,
+  "n_max_abs_eq_0": 0,
+  "bit_identical": 0,
+  "first_token_equal": 115,
+  "first_token_equal_by_set": {
+   "set_1": 65,
+   "set_2": 50
+  },
+  "pp_over_exact_mean": 0.86548,
+  "pp_over_exact_median": 0.8482,
+  "exact_prefill_mean_s": 138.89333913043478,
+  "pp_prefill_mean_s": 120.13010434782609
+ },
+ "diagnostic_cases": [
+  {
+   "case_id": "long_listmv48_524288|7102",
+   "A_eq_recorded_dense": true,
+   "B_eq_recorded_uncorrected": true,
+   "C_eq_A": true,
+   "D_eq_B": true,
+   "lenA": 369,
+   "lenB": 387,
+   "lenC": 369,
+   "lenD": 387,
+   "recA_len": 369,
+   "recB_len": 387,
+   "F1_A": 0.9213483146067416,
+   "F1_B": 0.945054945054945,
+   "F1_C": 0.9213483146067416,
+   "F1_D": 0.945054945054945
+  },
+  {
+   "case_id": "long_listmv48_524288|7114",
+   "A_eq_recorded_dense": true,
+   "B_eq_recorded_uncorrected": true,
+   "C_eq_A": true,
+   "D_eq_B": true,
+   "lenA": 351,
+   "lenB": 351,
+   "lenC": 351,
+   "lenD": 351,
+   "recA_len": 351,
+   "recB_len": 351,
+   "F1_A": 0.896551724137931,
+   "F1_B": 0.896551724137931,
+   "F1_C": 0.896551724137931,
+   "F1_D": 0.896551724137931
+  },
+  {
+   "case_id": "long_listmv48_524288|7117",
+   "A_eq_recorded_dense": true,
+   "B_eq_recorded_uncorrected": true,
+   "C_eq_A": true,
+   "D_eq_B": true,
+   "lenA": 315,
+   "lenB": 180,
+   "lenC": 315,
+   "lenD": 180,
+   "recA_len": 315,
+   "recB_len": 180,
+   "F1_A": 0.8433734939759037,
+   "F1_B": 0.5882352941176471,
+   "F1_C": 0.8433734939759037,
+   "F1_D": 0.5882352941176471
+  },
+  {
+   "case_id": "long_listmv48_524288|7121",
+   "A_eq_recorded_dense": true,
+   "B_eq_recorded_uncorrected": true,
+   "C_eq_A": true,
+   "D_eq_B": true,
+   "lenA": 324,
+   "lenB": 126,
+   "lenC": 324,
+   "lenD": 126,
+   "recA_len": 324,
+   "recB_len": 126,
+   "F1_A": 0.8333333333333333,
+   "F1_B": 0.45161290322580644,
+   "F1_C": 0.8333333333333333,
+   "F1_D": 0.45161290322580644
+  }
+ ],
+ "diagnostic_totals": {
+  "A_eq_recorded_dense": 4,
+  "B_eq_recorded_uncorrected": 4,
+  "C_eq_A": 4,
+  "D_eq_B": 4
+ }
+}

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+work/
+out/
+*.pt
+*.pth
+*.pkl
+*.npz
+*.safetensors
+*.tgz
+*.tar.gz
+*.log
+.env
+.DS_Store

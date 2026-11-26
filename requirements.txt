@@ -1,0 +1,29 @@
+# Versions used for the 27B runs (one H200, CUDA 12.8). Install torch from the CUDA 12.8 index:
+#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+torchvision==0.23.0
+triton==3.4.0
+# transformers is pinned to a commit that has native Qwen3.x and Nemotron-H support
+transformers @ git+https://github.com/huggingface/transformers.git@5f6629d89508568afaadf5d60cace11ec0edebbc
+accelerate
+safetensors
+pyyaml
+huggingface_hub
+flash-linear-attention==0.4.1
+fla-core==0.4.1
+flashinfer-python==0.7.3
+nvidia-cutlass-dsl
+numpy
+scipy
+matplotlib
+# helpers for the RULER generators
+nltk
+wonderwords
+tqdm
+tenacity
+beautifulsoup4
+html2text
+# Not installable from the index for every setup (install separately):
+#   FlashAttention-3 (imported as flash_attn_interface): prebuilt wheel for your CUDA/torch pair, or build from source
+#   causal-conv1d (optional, faster Mamba-2 / GDN convolution)
+#   lm-eval (optional, only used by the RULER grading helper: pip install --no-deps lm-eval)

@@ -1,0 +1,214 @@
+{
+ "summary": {
+  "dense_FA3": {
+   "T_prefill_s": [
+    138.85925564661156,
+    140.28357118296623,
+    64
+   ],
+   "ms_per_token_stored": [
+    28.078771119285765,
+    27.990173864384317,
+    64
+   ],
+   "T_total_request_s": [
+    149.4971629262205,
+    149.60073398252646,
+    64
+   ],
+   "steady_p50_ms": [
+    null,
+    null,
+    0
+   ],
+   "refresh_p50_ms": [
+    null,
+    null,
+    0
+   ],
+   "decode_ms": [
+    10637.907279608953,
+    10789.755555684678,
+    64
+   ],
+   "ntok": [
+    379.953125,
+    382.5,
+    64
+   ]
+  },
+  "PinDec_uncorrected": {
+   "T_prefill_s": [
+    120.06591211836133,
+    120.27605456548929,
+    64
+   ],
+   "ms_per_token_stored": [
+    23.630479851308735,
+    23.34627051668256,
+    64
+   ],
+   "T_total_request_s": [
+    128.5212114744116,
+    128.629994743777,
+    64
+   ],
+   "steady_p50_ms": [
+    null,
+    null,
+    0
+   ],
+   "refresh_p50_ms": [
+    null,
+    null,
+    0
+   ],
+   "decode_ms": [
+    8455.299356050251,
+    8393.618740365608,
+    64
+   ],
+   "ntok": [
+    359.921875,
+    351.0,
+    64
+   ]
+  },
+  "PinDec_corrected_eager": {
+   "T_prefill_s": [
+    124.42150767071732,
+    126.45539434844255,
+    64
+   ],
+   "ms_per_token_stored": [
+    47.16306706155167,
+    47.02857755362592,
+    64
+   ],
+   "T_total_request_s": [
+    141.67164063094714,
+    141.0916982566747,
+    64
+   ],
+   "steady_p50_ms": [
+    21.887763559818268,
+    21.515679359436035,
+    64
+   ],
+   "refresh_p50_ms": [
+    444.82399892807007,
+    446.3793182373047,
+    64
+   ],
+   "decode_ms": [
+    17250.132960229836,
+    17245.493482619524,
+    64
+   ],
+   "ntok": [
+    366.421875,
+    366.0,
+    64
+   ]
+  },
+  "PinDec_corrected_triton": {
+   "T_prefill_s": [
+    125.18620993585512,
+    127.392724152565,
+    64
+   ],
+   "ms_per_token_stored": [
+    25.141702968576208,
+    24.648271237400074,
+    64
+   ],
+   "T_total_request_s": [
+    134.4643723991104,
+    135.08539413626585,
+    64
+   ],
+   "steady_p50_ms": [
+    22.162573009729385,
+    21.844575881958008,
+    64
+   ],
+   "refresh_p50_ms": [
+    62.65358507633209,
+    62.172895431518555,
+    64
+   ],
+   "decode_ms": [
+    9278.162463255285,
+    9426.987271515187,
+    64
+   ],
+   "ntok": [
+    370.671875,
+    378.0,
+    64
+   ]
+  }
+ },
+ "ratios": {
+  "Triton-corrected / dense FA3 prefill": [
+   0.901523801347738,
+   64
+  ],
+  "Triton-corrected / dense FA3 ms_per_token": [
+   0.8953813603239056,
+   64
+  ],
+  "Triton-corrected / dense FA3 whole_request": [
+   0.8996042053025628,
+   64
+  ],
+  "uncorrected / dense FA3 prefill": [
+   0.8652226774829661,
+   64
+  ],
+  "uncorrected / dense FA3 ms_per_token": [
+   0.8414783573034776,
+   64
+  ],
+  "uncorrected / dense FA3 whole_request": [
+   0.8602888157279576,
+   64
+  ],
+  "Triton-corrected / uncorrected ms_per_token (both PointPref)": [
+   1.0642368863701883,
+   64
+  ],
+  "corrected eager / uncorrected ms_per_token (different batches)": [
+   1.9976297528958564,
+   64
+  ],
+  "Triton / eager ms_per_token": [
+   0.5330576184551512,
+   64
+  ],
+  "Triton / eager whole_request": [
+   0.9494813057046839,
+   64
+  ]
+ },
+ "ms_per_token_definition_mismatches": [],
+ "n_mismatches": 0,
+ "paired_and_repeat_checks": {
+  "corrected eager / uncorrected repeat ms_per_token": [
+   1.9987917273417088,
+   64
+  ],
+  "corrected eager / uncorrected repeat T_total_request": [
+   1.0663475579625512,
+   64
+  ],
+  "uncorrected repeat / uncorrected ms_per_token": [
+   0.9996086725387092,
+   64
+  ],
+  "uncorrected repeat / uncorrected T_total_request": [
+   1.034054638022375,
+   64
+  ]
+ }
+}

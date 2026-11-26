@@ -1,0 +1,127 @@
+{
+ "free_runs": {
+  "PinPoint selection": {
+   "n": 8,
+   "f1_mean": 0.7900950326773253,
+   "d_fa3_mean": -0.04159890158144604,
+   "ms_med": 22.972519874572754,
+   "ms_mean": 25.228598674843678
+  },
+  "PinPoint selection without correction": {
+   "n": 8,
+   "f1_mean": 0.8078192070982193,
+   "d_fa3_mean": -0.02387472716055211,
+   "ms_med": 22.841344833374023,
+   "ms_mean": 23.909687423755457
+  },
+  "Quest-style": {
+   "n": 8,
+   "f1_mean": 0.6442318419611721,
+   "d_fa3_mean": -0.1874620922975993,
+   "ms_med": 50.52427959442139,
+   "ms_mean": 50.49745743527367
+  },
+  "Random blocks": {
+   "n": 8,
+   "f1_mean": 0.023435374149659863,
+   "d_fa3_mean": -0.8082585601091115,
+   "ms_med": 22.83627223968506,
+   "ms_mean": 22.967806254251805
+  }
+ },
+ "swap_shares": {
+  "PinPoint selection": {
+   "verdict": "SUPPORTED",
+   "n_divergent_sites": 22,
+   "shares": {
+    "R0": 1.0,
+    "A": 0.40031759088340957,
+    "B": 0.8699277261925521,
+    "C": 0.9944417901598027,
+    "D": 0.0067151410259179145,
+    "SELF": 0.0
+   }
+  },
+  "PinPoint selection without correction": {
+   "verdict": "SUPPORTED",
+   "n_divergent_sites": 23,
+   "shares": {
+    "R0": 1.0,
+    "A": 0.4864600599311444,
+    "B": 0.8638365612383349,
+    "C": 0.9889852921392147,
+    "D": -0.08396024576466221,
+    "SELF": 0.0
+   }
+  },
+  "Quest-style": {
+   "verdict": "INCONCLUSIVE",
+   "n_divergent_sites": 24,
+   "shares": {
+    "R0": 1.0,
+    "A": 0.49680526163664857,
+    "B": 0.8409525616110128,
+    "C": 0.9934013023231572,
+    "D": 0.10546760285024936,
+    "SELF": 0.0
+   }
+  },
+  "Random blocks": {
+   "verdict": "SUPPORTED",
+   "n_divergent_sites": 23,
+   "shares": {
+    "R0": 1.0,
+    "A": 0.2192974631560357,
+    "B": 0.9780698909159401,
+    "C": 0.9933449100817714,
+    "D": 0.9864781687086581,
+    "SELF": 0.0
+   }
+  }
+ },
+ "window_kl": {
+  "none": {
+   "n_prompts": 8
+  },
+  "k0": {
+   "n_prompts": 8
+  },
+  "k1": {
+   "n_prompts": 8
+  },
+  "k16": {
+   "n_prompts": 8
+  },
+  "k64": {
+   "n_prompts": 8
+  }
+ },
+ "long_answers": {
+  "long_listmv48_524288|12001": {
+   "diff_first_ms": 472.1797884423286,
+   "diff_last_ms": -17314.152122644708,
+   "sign_changes": [
+    135
+   ]
+  },
+  "long_listmvn48_524288|12005": {
+   "diff_first_ms": 92.37479104939848,
+   "diff_last_ms": -9292.461167431436,
+   "sign_changes": [
+    15,
+    16,
+    22
+   ]
+  }
+ },
+ "estimation_set_32_cases": {
+  "n": 32,
+  "mean_d": 0.00519319770828499,
+  "ci": [
+   -0.021593345609942076,
+   0.03239324976019613
+  ],
+  "f1_dense": 0.8429719812303448,
+  "f1_pinpoint": 0.8481651789386297
+ }
+}

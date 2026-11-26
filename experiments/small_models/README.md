@@ -1,0 +1,21 @@
+# Small models: hybrid, Mamba-type and Transformer
+
+**What is measured.** Whether the pattern seen on the 27B model (the recurrent state holds more of the sparse-induced error than the attention cache) replicates on small models, and how a perturbation propagates in a hybrid versus a pure Transformer. Models: Qwen3.5-0.8B-Base (18 Gated DeltaNet + 6 full-attention layers), Nemotron-H-4B-Base-8K (24 Mamba-2 blocks, 4 attention blocks, tested at 4K), Qwen3-0.6B-Base (28 attention layers). Top-k block attention (blocks of 128 keys, 2 top blocks, sink block, last 128 keys; uncorrected) is applied for k = 1, 16, 64 steps starting at answer step 32; arms restore clean memory (recurrent state R, KV K, both, random norm-matched) at delays 1, 16, 64 and at the first divergence, forced on 544 clean answer tokens. Read-outs: relative L2 of the final hidden state, KL, flips, peak amplification, half-life, swap shares, size-matched recurrent-layer groups, and linearised state-error measurements (homogeneous prediction, slow-head energy, readout alignment). Feeds the small-model tables and curves, the hybrid-versus-Transformer growth table, and the linearised-analysis table. The state-aware selection check is a desk gate (3 prompts, decode step 32, CPU-sized).
+
+**Hardware.** One RTX 4090 class GPU, bf16 (the selection check fits on CPU). Python: torch, numpy, huggingface_hub, transformers 5.24.1.
+
+**Prompt sets.** 16 prompts per model and length (8 multi-value list with 48 values, 8 distractor variants), suffix `"\n\nAnswer:"`, plain text. `gen_items_hybrid_vs_transformer.py` builds hybrid and Transformer sets at 4,096 and 16,384 tokens (same task and document seeds, haystack cut to each tokenizer); `gen_items.py` builds the Nemotron set at 4,096 tokens (one BOS added at run time). Seeds are fixed in the scripts and the seed domain tags are stored hex-encoded, so rebuilt sets are identical.
+
+**Steps** (all in `run.sh`; `WORK` sets the output directory, default `work/small_models`; `MODELS` selects parts):
+1. Build prompts: `python experiments/small_models/gen_items_hybrid_vs_transformer.py --src <source text> --out <items>`; `python experiments/small_models/gen_items.py --src <source text> --out <items>`.
+2. Run: `python -m pinpoint.runners.hybrid_vs_transformer_run --kind hybrid|trf --model-dir <dir> --items <4096 file> <16384 file> --out <dir>`; `python -m pinpoint.runners.small_models_run --kind hybrid|nemo --model-dir <dir> --items <file> --out <dir>`; optional `state_aware_selection_check.py --model-dir <dir> --items <file> --n 3 --out <json>` and, for Nemotron, `kernel_probe.py` plus `kernel_probe_compare.py` (fast Mamba kernels are used only if the probe shows at least 1.4x faster decode, row-invariant output and relative L2 below 0.05 against the fallback).
+3. Summarize: `analyze_hybrid_vs_transformer.py --host hybrid=<dir> --host trf=<dir> --out <json> --md <md>`; `analyze.py --hybrid <dir> --nemo <dir> --out <dir>` (writes `readouts.json`, `tables.md`).
+
+**Outputs.** One `<case>.json` plus `<case>.npz` per prompt (per-step e, KL, flips for every arm) and `_env*.json` per run; the analyzers write the read-out JSON and markdown tables.
+
+**Decision rule (pre-registered, descriptive).** H4 (recurrent state carries more error than the KV, both repair and transplant directions): SUPPORTED if the median repair and transplant differences are at least 0.10 and at least 75% of valid prompts agree; NOT SUPPORTED for the mirror case; MIXED otherwise; UNDETERMINED below 8 valid prompts. Window verdicts per arm: AMPLIFIES / DAMPS / HOLDS / UNDETERMINED from peak amplification, half-life and the floor; linearised claims H7a, H7b, H7c each have fixed thresholds. See `docs/protocols/small_models.md`, `docs/protocols/hybrid_vs_transformer.md` and `docs/protocols/state_aware_selection_check.md` (the check requires overlap at most 0.90 and a bound reduction of at least 10%; the recorded outcome there is a fail, so the selection pilot is not run).
+
+**Caveats.**
+- 16 prompts per model, one task family, one injection point, one sparse rule; no significance claims.
+- Small-model results do not transfer automatically to the 27B model; the Mamba-type model is tested at 4K only.
+- Decode of the hybrid is launch-bound on one GPU; runs are resumable per prompt (finished `<case>.json` files are skipped).

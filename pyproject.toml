@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinpoint"
+version = "0.1.0"
+description = "PinPoint sparse-attention system and experiments for 'Where Sparse Attention Errors Live'"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["pinpoint*"]

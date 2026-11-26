@@ -1,0 +1,1 @@
+"""Base inference engine for Qwen3.8-27B: chunked prefill, static-buffer CUDA-graph decode, dense bf16 cache. Contains modules for other attention methods that are imported by the engine but not used by the PinPoint experiments."""
