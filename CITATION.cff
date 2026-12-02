@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "where-sparse-errors-live"
+authors:
+  - family-names: Alasmari
+    given-names: Fahad
+license: Apache-2.0
+repository-code: "https://github.com/fsn007fsn007/where-sparse-errors-live"
+preferred-citation:
+  type: article
+  title: "Where Sparse Attention Errors Live: Causal Localization of Error Accumulation in Hybrid Language Models"
+  authors:
+    - family-names: Alasmari
+      given-names: Fahad
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24761837"
+  url: "https://doi.org/10.5281/zenodo.24761837"

@@ -1,5 +1,7 @@
 # where-sparse-errors-live
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24761837.svg)](https://doi.org/10.5281/zenodo.24761837)
+
 Code for the paper **"Where Sparse Attention Errors Live: Causal Localization of Error Accumulation in Hybrid Language Models"**.
 
 The paper asks where the error of sparse-attention decoding is stored in a hybrid language model (Gated DeltaNet layers plus a few full-attention layers). It decodes with a sparse attention system, restores one memory part at a time from the dense run (recurrent state, generated key-value cache, current attention step) and measures how much of the divergence each restoration removes. This repository contains
@@ -125,3 +127,18 @@ Two test files (`test_small_models.py`, `test_hybrid_vs_transformer.py`) import 
 ## License
 
 Apache-2.0, see `LICENSE`.
+
+## Citation
+
+Paper (Zenodo preprint): https://doi.org/10.5281/zenodo.24761837
+
+```bibtex
+@misc{alasmari2026wheresparse,
+  title  = {Where Sparse Attention Errors Live: Causal Localization of Error Accumulation in Hybrid Language Models},
+  author = {Alasmari, Fahad},
+  year   = {2026},
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.24761837},
+  url    = {https://doi.org/10.5281/zenodo.24761837}
+}
+```
